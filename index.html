@@ -989,7 +989,7 @@ const RECURRING_FROM = '2027-01-01';
 const RECURRING_TO   = '2027-12-31';
 const RECURRING_LOCATION = '대회의실';
 // day: 1=월, 2=화, 3=수, 4=목, 5=금
-// week: 매월 몇째 주만 할 때 적음 (예: week:2 = 매월 둘째 화요일). 없으면 매주
+// week: 그 달 달력의 몇 번째 줄에서만 할 때 적음 (예: week:2 = 달력 둘째 줄). 없으면 매주
 const RECURRING_CLASSES = [
   { day:1, start:'10:00', end:'11:50', purpose:'기타중급' },
   { day:1, start:'12:10', end:'14:00', purpose:'기타초급' },
@@ -1014,7 +1014,7 @@ function buildRecurring(){
     if(HOLIDAYS[date] || RECURRING_SKIP_DATES.includes(date)) continue; // 공휴일·휴강일 제외
     RECURRING_CLASSES.forEach((c,i)=>{
       if(c.day !== d.getDay()) return;
-      if(c.week && Math.ceil(d.getDate()/7) !== c.week) return;
+      if(c.week && Math.ceil((d.getDate() + new Date(d.getFullYear(), d.getMonth(), 1).getDay())/7) !== c.week) return; // 달력 줄 번호
       list.push({ id:`recurring-${date}-${i}`, date, start:c.start, end:c.end, location:RECURRING_LOCATION,
         requester:c.requester || '주민자치센터', purpose:c.purpose, note:'', status:'approved', recurring:true });
     });
